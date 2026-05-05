@@ -1,8 +1,5 @@
-import { Platform } from 'react-native';
-
-// Use your computer's IP address if testing on a real device
-// Android Emulator uses 10.0.2.2 to refer to localhost
-export const BASE_URL = Platform.OS === 'android' ? 'http://10.0.2.2:8080/api' : 'http://localhost:8080/api';
+// 🌐 Live Backend on Railway (no laptop needed!)
+export const BASE_URL = 'https://yoursakhi2-production.up.railway.app/api';
 
 export const api = {
     async get(endpoint: string, token?: string) {
