@@ -141,13 +141,9 @@ export const ProfileScreen: React.FC<ProfileScreenProps> = ({
           <View style={styles.rowDivider} />
           <ProfileRow icon="document-text-outline" label="Terms and Privacy Policy" />
         </ProfileSection>
-
-        {/* Sign out */}
-        <View style={styles.signOut}>
-          <Button label="Sign Out" onPress={() => {}} variant="outline" />
-        </View>
       </ScrollView>
     </SafeAreaView>
+
   );
 };
 
