@@ -2,8 +2,7 @@ import React from 'react';
 import { View, Text, StyleSheet, Dimensions } from 'react-native';
 import { colors, typography, spacing } from '../../theme';
 
-const { width } = Dimensions.get('window');
-const RING_SIZE = width * 0.65;
+const RING_SIZE = 280;
 
 interface CycleRingProps {
   currentDay: number;

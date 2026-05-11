@@ -16,11 +16,12 @@ import { colors } from './src/theme';
 // Prevent native splash from auto-hiding
 SplashScreen.preventAutoHideAsync();
 
-const MOBILE_WIDTH = 414; // iPhone 11 Pro Max width
+const MAX_WEB_WIDTH = 500; 
 
 export default function App() {
   const { width: windowWidth } = useWindowDimensions();
-  const isDesktop = Platform.OS === 'web' && windowWidth > MOBILE_WIDTH;
+  const isWeb = Platform.OS === 'web';
+  const isLargeScreen = isWeb && windowWidth > MAX_WEB_WIDTH;
 
   const [fontsLoaded, fontError] = useFonts({
     Poppins_400Regular,
@@ -47,10 +48,12 @@ export default function App() {
     </SafeAreaProvider>
   );
 
-  if (isDesktop) {
+  if (isLargeScreen) {
     return (
       <GestureHandlerRootView style={styles.desktopContainer}>
-        <View style={styles.mobileWrapper}>
+        {/* Decorative background for desktop */}
+        <View style={styles.backgroundAccent} />
+        <View style={styles.webWrapper}>
           {content}
         </View>
       </GestureHandlerRootView>
@@ -71,26 +74,37 @@ const styles = StyleSheet.create({
   },
   desktopContainer: {
     flex: 1,
-    backgroundColor: '#1a1a1a', // Dark background for desktop
+    backgroundColor: '#F8F9FB', // Softer background for desktop
     alignItems: 'center',
     justifyContent: 'center',
   },
-  mobileWrapper: {
-    width: MOBILE_WIDTH,
-    height: '90%',
-    maxHeight: 900,
+  backgroundAccent: {
+    position: 'absolute',
+    top: -100,
+    right: -100,
+    width: 400,
+    height: 400,
+    borderRadius: 200,
+    backgroundColor: 'rgba(201, 110, 139, 0.05)',
+  },
+  webWrapper: {
+    width: '100%',
+    maxWidth: MAX_WEB_WIDTH,
+    height: '95%',
+    maxHeight: 1000,
     backgroundColor: colors.background,
-    borderRadius: 30,
+    borderRadius: 24,
     overflow: 'hidden',
     shadowColor: '#000',
     shadowOffset: {
       width: 0,
-      height: 12,
+      height: 10,
     },
-    shadowOpacity: 0.58,
-    shadowRadius: 16.00,
-    elevation: 24,
-    borderWidth: 8,
-    borderColor: '#333',
+    shadowOpacity: 0.1,
+    shadowRadius: 20,
+    elevation: 10,
+    borderWidth: 1,
+    borderColor: 'rgba(0,0,0,0.05)',
   },
 });
+
